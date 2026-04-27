@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Sklaxis | 3D Environment Artist - Pricing & Services"
+    />
+    <title>Sklaxis | Pricing & Services</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display for serif headings, Inter for standard text -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS for the glowing borders to fix linter warnings (no inline styles & standard mask properties) -->
+    <style>
+      .mask-border-2 {
+        padding: 2px;
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+      }
+      .mask-border-3 {
+        padding: 3px;
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+      }
+
+      .mobile-menu-panel {
+        background: rgba(255, 255, 255, 0.05);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+    </style>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+            colors: {
+              darkbg: "#111315", // Deep dark gray matching the screenshot
+              glow: "#3ce0d1", // Neon cyan/teal for the borders
+            },
+            keyframes: {
+              shine: {
+                "0%": { left: "-100%", opacity: "0" },
+                "10%": { opacity: "1" },
+                "90%": { opacity: "1" },
+                "100%": { left: "200%", opacity: "0" },
+              },
+              dramaticShake: {
+                "0%, 100%": { transform: "translateX(0) scale(1)" },
+                "10%, 30%, 50%, 70%, 90%": {
+                  transform: "translateX(-5px) scale(0.94)",
+                },
+                "20%, 40%, 60%, 80%": {
+                  transform: "translateX(5px) scale(0.94)",
+                },
+              },
+              aggressiveBling: {
+                "0%": {
+                  transform: "translate(0, 0) scale(1)",
+                  filter: "hue-rotate(0deg)",
+                },
+                "25%": {
+                  transform: "translate(-5px, 5px) scale(1.2)",
+                  filter: "hue-rotate(90deg)",
+                },
+                "50%": {
+                  transform: "translate(5px, -5px) scale(0.8)",
+                  filter: "hue-rotate(180deg)",
+                },
+                "75%": {
+                  transform: "translate(-5px, -5px) scale(1.2)",
+                  filter: "hue-rotate(270deg)",
+                },
+                "100%": {
+                  transform: "translate(0, 0) scale(1)",
+                  filter: "hue-rotate(360deg)",
+                },
+              },
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-[#111315] text-white antialiased font-sans flex flex-col min-h-screen overflow-x-hidden"
+  >
+    <!-- Navigation -->
+    <nav
+      class="absolute top-0 left-0 w-full z-50 px-4 sm:px-8 py-4 sm:py-6 flex justify-between items-center text-sm font-medium tracking-wide"
+    >
+      <div class="text-xl font-bold tracking-wider text-white/90">
+        <a href="index.html">Sklaxis</a>
+      </div>
+      <!-- Desktop menu -->
+      <ul
+        class="flex gap-8 text-white/70 uppercase text-[11px] tracking-widest hidden md:flex"
+      >
+        <li>
+          <a href="index.html" class="hover:text-white transition-colors"
+            >PORTFOLIO</a
+          >
+        </li>
+        <li>
+          <a href="rates.html" class="text-white font-bold transition-colors"
+            >RATES</a
+          >
+        </li>
+        <li>
+          <a href="contacts.html" class="hover:text-white transition-colors"
+            >CONTACTS</a
+          >
+        </li>
+      </ul>
+      <!-- Mobile hamburger button -->
+      <button
+        class="md:hidden flex flex-col gap-[5px] p-2"
+        aria-label="Toggle menu"
+        onclick="
+          document.getElementById('mobile-menu').classList.toggle('hidden')
+        "
+      >
+        <span class="block w-5 h-[2px] bg-white/80"></span>
+        <span class="block w-5 h-[2px] bg-white/80"></span>
+        <span class="block w-5 h-[2px] bg-white/80"></span>
+      </button>
+      <!-- Mobile dropdown menu -->
+      ```
+      <ul
+        id="mobile-menu"
+        class="hidden md:hidden absolute top-full right-4 mt-1 rounded-xl py-3 px-5 flex flex-col gap-4 text-white/70 uppercase text-[11px] tracking-widest mobile-menu-panel"
+      >
+        <li>
+          <a href="index.html" class="hover:text-white transition-colors"
+            >PORTFOLIO</a
+          >
+        </li>
+        <li>
+          <a href="rates.html" class="text-white font-bold transition-colors"
+            >RATES</a
+          >
+        </li>
+        <li>
+          <a href="contacts.html" class="hover:text-white transition-colors"
+            >CONTACTS</a
+          >
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header
+      class="relative w-full h-[55vh] flex flex-col items-center justify-center text-center"
+    >
+      <!-- Background Image (Hero) -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="Assets/Heroimg.jpg"
+          alt="Lush Forest Environment"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <!-- Gradient Overlay to blend into darkbg -->
+      <div
+        class="absolute inset-0 z-10 bg-gradient-to-b from-black/60 via-black/40 to-darkbg"
+      ></div>
+
+      <!-- Hero Content -->
+      <div class="relative z-20 mt-12 px-4">
+        <h1
+          class="font-serif text-4xl sm:text-5xl md:text-6xl text-white/90 tracking-wide shadow-black drop-shadow-lg leading-tight"
+        >
+          PRICING & SERVICES
+        </h1>
+      </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <main
+      class="flex-grow w-full max-w-[1200px] mx-auto px-4 sm:px-6 py-12 lg:py-20 relative z-20 -mt-10 lg:-mt-24"
+    >
+      <!-- Pricing Cards Container -->
+      <div
+        class="flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-8 lg:gap-6"
+      >
+        <!-- Left Card: Starter Package -->
+        <div
+          class="group/card relative w-full max-w-sm lg:w-1/3 bg-white/[0.03] backdrop-blur-md border-[2px] border-glow/50 rounded-xl p-8 shadow-[0_0_25px_1.5em_rgba(60,224,209,0.15)] flex flex-col transition-all duration-300 hover:shadow-[0_0_35px_1.5em_rgba(60,224,209,0.3)] hover:border-glow/80 mt-0 lg:mt-8 mb-0 lg:mb-8"
+        >
+          <!-- Clockwise Purple Hover Light (Sharp) -->
+          <div
+            class="absolute -inset-[2px] rounded-xl pointer-events-none opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 z-20 mix-blend-screen mask-border-2 overflow-hidden"
+          >
+            <div
+              class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px]"
+            >
+              <div
+                class="w-full h-full bg-[conic-gradient(from_0deg,transparent_40%,rgba(168,85,247,0.4)_75%,rgba(232,121,249,1)_100%)] animate-[spin_2s_linear_infinite]"
+              ></div>
+            </div>
+          </div>
+          <!-- Clockwise Purple Hover Light (Bloom) -->
+          <div
+            class="absolute -inset-[2px] rounded-xl pointer-events-none opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 z-20 mix-blend-screen blur-md mask-border-2 overflow-hidden"
+          >
+            <div
+              class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px]"
+            >
+              <div
+                class="w-full h-full bg-[conic-gradient(from_0deg,transparent_40%,rgba(168,85,247,0.4)_75%,rgba(232,121,249,1)_100%)] animate-[spin_2s_linear_infinite]"
+              ></div>
+            </div>
+          </div>
+
+          <h3
+            class="text-xl font-bold uppercase tracking-wider text-center text-white/90 mb-4 leading-snug relative z-30"
+          >
+            STARTER<br />PACKAGE
+          </h3>
+          <p
+            class="text-sm text-white/70 text-center mb-8 leading-relaxed relative z-30"
+          >
+            Smaller projects, interiors to large with customer projects.
+          </p>
+          <div class="flex-grow flex items-start justify-center relative z-30">
+            <ul class="list-disc pl-5 text-sm text-white/80 space-y-3">
+              <li>Small-scale assets</li>
+              <li>Interior detailing</li>
+              <li>Custom props</li>
+              <li>Fast turnaround</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Center Card: Base Rate (Highlighted) -->
+        <div
+          class="group/card relative w-full max-w-sm lg:w-1/3 bg-white/[0.05] backdrop-blur-lg border-[3px] border-glow/80 rounded-xl p-10 shadow-[0_0_40px_1.5em_rgba(60,224,209,0.3)] flex flex-col z-10 transform transition-all duration-300 hover:shadow-[0_0_55px_1.5em_rgba(60,224,209,0.45)]"
+        >
+          <!-- Clockwise Purple Hover Light (Sharp) -->
+          <div
+            class="absolute -inset-[3px] rounded-xl pointer-events-none opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 z-20 mix-blend-screen mask-border-3 overflow-hidden"
+          >
+            <div
+              class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px]"
+            >
+              <div
+                class="w-full h-full bg-[conic-gradient(from_0deg,transparent_40%,rgba(168,85,247,0.4)_75%,rgba(232,121,249,1)_100%)] animate-[spin_2s_linear_infinite]"
+              ></div>
+            </div>
+          </div>
+          <!-- Clockwise Purple Hover Light (Bloom) -->
+          <div
+            class="absolute -inset-[3px] rounded-xl pointer-events-none opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 z-20 mix-blend-screen blur-md mask-border-3 overflow-hidden"
+          >
+            <div
+              class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px]"
+            >
+              <div
+                class="w-full h-full bg-[conic-gradient(from_0deg,transparent_40%,rgba(168,85,247,0.4)_75%,rgba(232,121,249,1)_100%)] animate-[spin_2s_linear_infinite]"
+              ></div>
+            </div>
+          </div>
+
+          <h3
+            class="text-2xl font-bold uppercase tracking-wider text-center text-white mb-6 relative z-30"
+          >
+            BASE RATE
+          </h3>
+
+          <div class="text-center mb-8 relative z-30">
+            <p class="text-sm text-white/60 uppercase tracking-widest mb-2">
+              Starting at
+            </p>
+            <p class="text-5xl font-bold text-white mb-2 tracking-tight">
+              $330 <span class="text-2xl font-semibold text-white/80">USD</span>
+            </p>
+            <p class="text-sm text-white/60">
+              per baseplate<br />(2048x2048 studs)
+            </p>
+          </div>
+
+          <div class="flex-grow flex items-start justify-center relative z-30">
+            <ul
+              class="list-disc pl-5 text-sm text-white/80 space-y-3 text-left"
+            >
+              <li>Negotiable</li>
+              <li>
+                Pricing varies based on:
+                <ul class="list-[circle] pl-5 mt-2 space-y-2 text-white/70">
+                  <li>Size</li>
+                  <li>Complexity</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Card: Custom Quote -->
+        <div
+          class="group/card relative w-full max-w-sm lg:w-1/3 bg-white/[0.03] backdrop-blur-md border-[2px] border-glow/50 rounded-xl p-8 shadow-[0_0_25px_1.5em_rgba(60,224,209,0.15)] flex flex-col transition-all duration-300 hover:shadow-[0_0_35px_1.5em_rgba(60,224,209,0.3)] hover:border-glow/80 mt-0 lg:mt-8 mb-0 lg:mb-8"
+        >
+          <!-- Clockwise Purple Hover Light (Sharp) -->
+          <div
+            class="absolute -inset-[2px] rounded-xl pointer-events-none opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 z-20 mix-blend-screen mask-border-2 overflow-hidden"
+          >
+            <div
+              class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px]"
+            >
+              <div
+                class="w-full h-full bg-[conic-gradient(from_0deg,transparent_40%,rgba(168,85,247,0.4)_75%,rgba(232,121,249,1)_100%)] animate-[spin_2s_linear_infinite]"
+              ></div>
+            </div>
+          </div>
+          <!-- Clockwise Purple Hover Light (Bloom) -->
+          <div
+            class="absolute -inset-[2px] rounded-xl pointer-events-none opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 z-20 mix-blend-screen blur-md mask-border-2 overflow-hidden"
+          >
+            <div
+              class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px]"
+            >
+              <div
+                class="w-full h-full bg-[conic-gradient(from_0deg,transparent_40%,rgba(168,85,247,0.4)_75%,rgba(232,121,249,1)_100%)] animate-[spin_2s_linear_infinite]"
+              ></div>
+            </div>
+          </div>
+
+          <h3
+            class="text-xl font-bold uppercase tracking-wider text-center text-white/90 mb-4 leading-snug relative z-30"
+          >
+            CUSTOM<br />QUOTE
+          </h3>
+          <p
+            class="text-sm text-white/70 text-center mb-8 leading-relaxed relative z-30"
+          >
+            For large projects, interiors to large scale customer projects.
+          </p>
+          <div
+            class="flex-grow flex flex-col items-center justify-end mt-12 relative z-30"
+          >
+            <a
+              href="https://discordapp.com/users/1092798119617503272"
+              target="_blank"
+              rel="noopener"
+              id="cta-button"
+              class="relative overflow-hidden group block w-full py-3.5 px-6 rounded-lg text-center text-white/90 font-medium tracking-wide bg-gradient-to-r from-teal-500/30 to-cyan-500/30 border border-glow/50 shadow-[0_0_15px_rgba(60,224,209,0.3)] hover:from-teal-500/50 hover:to-cyan-500/50 hover:shadow-[0_0_25px_rgba(60,224,209,0.6)] hover:text-white transition-all duration-300"
+            >
+              <span class="relative z-10 pointer-events-none">Get a Quote</span>
+              <!-- Sword Bling Effect -->
+              <div
+                class="absolute top-0 -skew-x-12 w-1/3 h-full bg-gradient-to-r from-transparent via-white/80 to-transparent -left-full group-hover:animate-[shine_2s_ease-in-out]"
+              ></div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Terms and Conditions Section -->
+      <div
+        class="mt-20 md:mt-32 max-w-4xl mx-auto bg-[#08090a]/80 border border-white/5 rounded-2xl p-8 md:p-12 shadow-2xl"
+      >
+        <h2
+          class="text-xl md:text-2xl text-center text-white/40 tracking-[0.2em] font-medium mb-8"
+        >
+          TERMS & CONDITIONS
+        </h2>
+        <ul
+          class="list-disc pl-5 md:pl-10 space-y-4 text-sm md:text-base text-white/60 leading-relaxed marker:text-white/30"
+        >
+          <li>30% upfront payment for all projects is required.</li>
+          <li>
+            All event assets will be included and are available for request if
+            required under acceptable terms.
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full text-center py-10 mt-8 border-t border-white/5">
+      <p class="text-[11px] text-white/40 tracking-wider">
+        © 2024 Sklaxis Environment Artist. All Rights Reserved.
+      </p>
+    </footer>
+
+    <!-- Button Interaction Script -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const ctaBtn = document.getElementById("cta-button");
+        const textSpan = ctaBtn.querySelector("span");
+        const originalText = "Get a Quote";
+        let hoverTimeout;
+        let isAnimating = false;
+
+        const defaultClasses = [
+          "from-teal-500/30",
+          "to-cyan-500/30",
+          "border-glow/50",
+          "shadow-[0_0_15px_rgba(60,224,209,0.3)]",
+          "hover:from-teal-500/50",
+          "hover:to-cyan-500/50",
+          "hover:shadow-[0_0_25px_rgba(60,224,209,0.6)]",
+        ];
+        const aggressiveClasses = [
+          "animate-[aggressiveBling_0.3s_infinite]",
+          "from-red-600",
+          "to-orange-500",
+          "border-yellow-400",
+          "shadow-[0_0_60px_rgba(255,100,0,0.9)]",
+          "scale-105",
+        ];
+
+        ctaBtn.addEventListener("mouseenter", () => {
+          if (isAnimating) return;
+          hoverTimeout = setTimeout(() => {
+            textSpan.innerText = "CLICK THE DAMN BUTTON!!!";
+            textSpan.classList.add(
+              "font-black",
+              "text-base",
+              "tracking-widest",
+              "animate-pulse",
+            );
+            ctaBtn.classList.remove(...defaultClasses);
+            ctaBtn.classList.add(...aggressiveClasses);
+          }, 1500);
+        });
+
+        ctaBtn.addEventListener("mouseleave", () => {
+          clearTimeout(hoverTimeout);
+          if (!isAnimating && textSpan.innerText !== originalText) {
+            textSpan.innerText = originalText;
+            textSpan.classList.remove(
+              "font-black",
+              "text-base",
+              "tracking-widest",
+              "animate-pulse",
+            );
+            ctaBtn.classList.remove(...aggressiveClasses);
+            ctaBtn.classList.add(...defaultClasses);
+          }
+        });
+
+        ctaBtn.addEventListener("click", () => {
+          clearTimeout(hoverTimeout);
+          isAnimating = true;
+
+          // Reset to default first
+          ctaBtn.classList.remove(...aggressiveClasses);
+          ctaBtn.classList.add(...defaultClasses);
+          textSpan.classList.remove(
+            "font-black",
+            "text-base",
+            "tracking-widest",
+            "animate-pulse",
+          );
+
+          // Shake + purple flash
+          ctaBtn.classList.add(
+            "animate-[dramaticShake_0.6s_ease-in-out]",
+            "from-purple-600/80",
+            "to-fuchsia-600/80",
+            "border-purple-400",
+            "shadow-[0_0_40px_rgba(168,85,247,1)]",
+          );
+          textSpan.innerText = "OPENING DISCORD...";
+
+          setTimeout(() => {
+            ctaBtn.classList.remove(
+              "animate-[dramaticShake_0.6s_ease-in-out]",
+              "from-purple-600/80",
+              "to-fuchsia-600/80",
+              "border-purple-400",
+              "shadow-[0_0_40px_rgba(168,85,247,1)]",
+            );
+            textSpan.innerText = originalText;
+            isAnimating = false;
+          }, 700);
+        });
+      });
+    </script>
+  </body>
+</html>

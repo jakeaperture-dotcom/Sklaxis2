@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Sklaxis | 3D Environment Artist Portfolio"
+    />
+    <title>Sklaxis | 3D Environment Artist</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display for serif headings, Inter for standard text -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+            colors: {
+              darkbg: "#111315", // Deep dark gray matching the screenshot
+            },
+            keyframes: {
+              fadeIn: {
+                "0%": { opacity: "0", transform: "scale(0.95)" },
+                "100%": { opacity: "1", transform: "scale(1)" },
+              },
+            },
+            animation: {
+              fadeIn: "fadeIn 0.4s ease-in-out",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-[#111315] text-white antialiased font-sans flex flex-col min-h-screen"
+  >
+    <!-- Navigation -->
+    <nav
+      class="absolute top-0 left-0 w-full z-50 px-4 sm:px-8 py-4 sm:py-6 flex justify-between items-center text-sm font-medium tracking-wide"
+    >
+      <div class="text-xl font-bold tracking-wider text-white/90">Sklaxis</div>
+      <!-- Desktop menu -->
+      <ul
+        class="flex gap-8 text-white/70 uppercase text-[11px] tracking-widest hidden md:flex"
+      >
+        <li>
+          <a href="index.html" class="hover:text-white transition-colors"
+            >PORTFOLIO</a
+          >
+        </li>
+        <li>
+          <a href="rates.html" class="hover:text-white transition-colors"
+            >RATES</a
+          >
+        </li>
+        <li>
+          <a href="contacts.html" class="hover:text-white transition-colors"
+            >CONTACTS</a
+          >
+        </li>
+      </ul>
+      <!-- Mobile hamburger button -->
+      <button
+        class="md:hidden flex flex-col gap-[5px] p-2"
+        aria-label="Toggle menu"
+        onclick="
+          document.getElementById('mobile-menu').classList.toggle('hidden')
+        "
+      >
+        <span class="block w-5 h-[2px] bg-white/80"></span>
+        <span class="block w-5 h-[2px] bg-white/80"></span>
+        <span class="block w-5 h-[2px] bg-white/80"></span>
+      </button>
+      <!-- Mobile dropdown menu -->
+      <ul
+        id="mobile-menu"
+        class="hidden md:hidden absolute top-full right-4 mt-1 rounded-xl py-3 px-5 flex flex-col gap-4 text-white/70 uppercase text-[11px] tracking-widest mobile-menu-overlay"
+      >
+        <li>
+          <a href="index.html" class="hover:text-white transition-colors"
+            >PORTFOLIO</a
+          >
+        </li>
+        <li>
+          <a href="rates.html" class="hover:text-white transition-colors"
+            >RATES</a
+          >
+        </li>
+        <li>
+          <a href="contacts.html" class="hover:text-white transition-colors"
+            >CONTACTS</a
+          >
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header
+      class="relative w-full h-[65vh] flex flex-col items-center justify-center text-center"
+    >
+      <!-- Background Image (Hero) -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="Assets/Heroimg.jpg"
+          alt="Beach"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <!-- Gradient Overlay to blend into darkbg -->
+      <div
+        class="absolute inset-0 z-10 bg-gradient-to-b from-black/40 via-black/20 to-darkbg"
+      ></div>
+
+      <!-- Hero Content -->
+      <div class="relative z-20 mt-16 px-4">
+        <h1
+          class="font-serif text-4xl sm:text-5xl md:text-6xl text-white/90 mb-4 tracking-wide shadow-black drop-shadow-md leading-tight"
+        >
+          3D ENVIRONMENT ARTIST
+        </h1>
+        <p
+          class="text-base sm:text-lg md:text-xl text-white/80 font-light tracking-wide shadow-black drop-shadow-md"
+        >
+          Creating Immersive Worlds
+        </p>
+      </div>
+    </header>
+
+    <!-- Portfolio Section -->
+    <main
+      class="flex-grow w-full max-w-[1400px] mx-auto px-4 sm:px-6 py-8 sm:py-12"
+    >
+      <!-- Section Header & Filters -->
+      <div
+        class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 sm:mb-10 gap-4 sm:gap-6"
+      >
+        <h2
+          class="text-2xl sm:text-3xl font-bold uppercase tracking-wider text-white/90"
+        >
+          PORTFOLIO
+        </h2>
+
+        <div class="flex flex-wrap gap-2 sm:gap-3">
+          <button
+            data-filter="all"
+            class="filter-btn bg-white/10 border border-white/80 text-white/90 rounded-full px-4 py-1.5 sm:px-5 sm:py-1.5 text-xs sm:text-sm hover:border-white transition-colors"
+          >
+            All
+          </button>
+          <button
+            data-filter="stylized"
+            class="filter-btn border border-white/20 text-white/60 rounded-full px-4 py-1.5 sm:px-5 sm:py-1.5 text-xs sm:text-sm hover:border-white/60 hover:text-white transition-colors"
+          >
+            Stylized
+          </button>
+          <button
+            data-filter="nature"
+            class="filter-btn border border-white/20 text-white/60 rounded-full px-4 py-1.5 sm:px-5 sm:py-1.5 text-xs sm:text-sm hover:border-white/60 hover:text-white transition-colors"
+          >
+            Nature
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Layout -->
+      <div
+        id="portfolio-grid"
+        class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 auto-rows-[240px] sm:auto-rows-[280px] md:auto-rows-[360px] lg:auto-rows-[420px] md:grid-flow-dense"
+      >
+        <!-- Card 1: Stylized 1 -->
+        <div
+          data-category="stylized"
+          class="portfolio-card relative rounded-2xl overflow-hidden cursor-pointer group animate-fadeIn"
+        >
+          <img
+            src="Assets/Stylized/stylized1.jpg"
+            alt="Stylized Environment 1"
+            class="w-full h-full object-cover transition-transform duration-[700ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105"
+            onerror="
+              this.src =
+                'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80'
+            "
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 sm:p-8 pointer-events-none"
+          >
+            <h3
+              class="text-xl sm:text-2xl font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+            >
+              THE FOUNTAIN OF SERENITY
+            </h3>
+          </div>
+        </div>
+
+        <!-- Card 2: Nature 1 -->
+        <div
+          data-category="nature"
+          class="portfolio-card relative rounded-2xl overflow-hidden cursor-pointer group animate-fadeIn"
+        >
+          <img
+            src="Assets/Nature/nature1.jpg"
+            alt="Nature Environment 1"
+            class="w-full h-full object-cover transition-transform duration-[700ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105"
+            onerror="
+              this.src =
+                'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80'
+            "
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 sm:p-8 pointer-events-none"
+          >
+            <h3
+              class="text-xl sm:text-2xl font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+            >
+              WHERE LEAVES MEET LIGHT
+            </h3>
+          </div>
+        </div>
+
+        <!-- Card 3: Stylized 2 -->
+        <div
+          data-category="stylized"
+          class="portfolio-card relative rounded-2xl overflow-hidden cursor-pointer group animate-fadeIn"
+        >
+          <img
+            src="Assets/Stylized/stylized2.jpg"
+            alt="Stylized Environment 2"
+            class="w-full h-full object-cover transition-transform duration-[700ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105"
+            onerror="
+              this.src =
+                'https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?auto=format&fit=crop&w=800&q=80'
+            "
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 sm:p-8 pointer-events-none"
+          >
+            <h3
+              class="text-xl sm:text-2xl font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+            >
+              MIDWINTER AURORA CROSSING
+            </h3>
+          </div>
+        </div>
+
+        <!-- Card 4: Nature 2 -->
+        <div
+          data-category="nature"
+          class="portfolio-card relative rounded-2xl overflow-hidden cursor-pointer group animate-fadeIn"
+        >
+          <img
+            src="Assets/Nature/nature2.jpg"
+            alt="Nature Environment 2"
+            class="w-full h-full object-cover transition-transform duration-[700ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105"
+            onerror="
+              this.src =
+                'https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=800&q=80'
+            "
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 sm:p-8 pointer-events-none"
+          >
+            <h3
+              class="text-xl sm:text-2xl font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+            >
+              WHISPERING NATURE
+            </h3>
+          </div>
+        </div>
+
+        <!-- Card 5: Stylized 3 -->
+        <div
+          data-category="stylized"
+          class="portfolio-card relative rounded-2xl overflow-hidden cursor-pointer group animate-fadeIn"
+        >
+          <img
+            src="Assets/Stylized/stylized3.jpg"
+            alt="Stylized Environment 3"
+            class="w-full h-full object-cover transition-transform duration-[700ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105"
+            onerror="
+              this.src =
+                'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1000&q=80'
+            "
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 sm:p-8 pointer-events-none"
+          >
+            <h3
+              class="text-xl sm:text-2xl font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+            >
+              BROKEN PORTAL
+            </h3>
+          </div>
+        </div>
+
+        <!-- Card 6: Nature 3 -->
+        <div
+          data-category="nature"
+          class="portfolio-card relative rounded-2xl overflow-hidden cursor-pointer group animate-fadeIn"
+        >
+          <img
+            src="Assets/Nature/nature3.jpg"
+            alt="Nature Environment 3"
+            class="w-full h-full object-cover transition-transform duration-[700ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105"
+            onerror="
+              this.src =
+                'https://images.unsplash.com/photo-1507371341162-763b5e419408?auto=format&fit=crop&w=1200&q=80'
+            "
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 sm:p-8 pointer-events-none"
+          >
+            <h3
+              class="text-xl sm:text-2xl font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+            >
+              SERENE TIMBERLAND
+            </h3>
+          </div>
+        </div>
+
+        <!-- Card 7: Stylized 4 -->
+        <div
+          data-category="stylized"
+          class="portfolio-card relative rounded-2xl overflow-hidden cursor-pointer group animate-fadeIn"
+        >
+          <img
+            src="Assets/Stylized/stylized4.jpg"
+            alt="Stylized Environment 4"
+            class="w-full h-full object-cover transition-transform duration-[700ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105"
+            onerror="
+              this.src =
+                'https://images.unsplash.com/photo-1613376023733-0a73315d9b06?auto=format&fit=crop&w=800&q=80'
+            "
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 sm:p-8 pointer-events-none"
+          >
+            <h3
+              class="text-xl sm:text-2xl font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+            >
+              THE FOUNTAIN OF SERENITY
+            </h3>
+          </div>
+        </div>
+
+        <!-- Card 8: Nature 4 -->
+        <div
+          data-category="nature"
+          class="portfolio-card relative rounded-2xl overflow-hidden cursor-pointer group animate-fadeIn"
+        >
+          <img
+            src="Assets/Nature/nature4.jpg"
+            alt="Nature Environment 4"
+            class="w-full h-full object-cover transition-transform duration-[700ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105"
+            onerror="
+              this.src =
+                'https://images.unsplash.com/photo-1432405972618-c600f4871624?auto=format&fit=crop&w=1000&q=80'
+            "
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 sm:p-8 pointer-events-none"
+          >
+            <h3
+              class="text-xl sm:text-2xl font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+            >
+              BROKEN PORTAL
+            </h3>
+          </div>
+        </div>
+
+        <!-- Card 9: Stylized 5 -->
+        <div
+          data-category="stylized"
+          class="portfolio-card relative rounded-2xl overflow-hidden cursor-pointer group animate-fadeIn"
+        >
+          <img
+            src="Assets/Stylized/stylized5.jpg"
+            alt="Stylized Environment 5"
+            class="w-full h-full object-cover transition-transform duration-[700ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105"
+            onerror="
+              this.src =
+                'https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=800&q=80'
+            "
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 sm:p-8 pointer-events-none"
+          >
+            <h3
+              class="text-xl sm:text-2xl font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+            >
+              WILLOWSHADE VILLAGE
+            </h3>
+          </div>
+        </div>
+
+        <!-- Card 10: Nature 5 -->
+        <div
+          data-category="nature"
+          class="portfolio-card relative rounded-2xl overflow-hidden cursor-pointer group animate-fadeIn"
+        >
+          <img
+            src="Assets/Nature/nature5.jpg"
+            alt="Nature Environment 5"
+            class="w-full h-full object-cover transition-transform duration-[700ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105"
+            onerror="
+              this.src =
+                'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80'
+            "
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 sm:p-8 pointer-events-none"
+          >
+            <h3
+              class="text-xl sm:text-2xl font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+            >
+              BROKEN RUIN
+            </h3>
+          </div>
+        </div>
+
+        <!-- Card 11: Stylized 6 -->
+        <div
+          data-category="stylized"
+          class="portfolio-card relative rounded-2xl overflow-hidden cursor-pointer group animate-fadeIn"
+        >
+          <img
+            src="Assets/Stylized/stylized6.jpg"
+            alt="Stylized Environment 6"
+            class="w-full h-full object-cover transition-transform duration-[700ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105"
+            onerror="
+              this.src =
+                'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80'
+            "
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 sm:p-8 pointer-events-none"
+          >
+            <h3
+              class="text-xl sm:text-2xl font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+            >
+              MIDWINTER AURORA CROSSING
+            </h3>
+          </div>
+        </div>
+
+        <!-- Card 12: Nature 6 -->
+        <div
+          data-category="nature"
+          class="portfolio-card relative rounded-2xl overflow-hidden cursor-pointer group animate-fadeIn"
+        >
+          <img
+            src="Assets/Nature/nature6.jpg"
+            alt="Nature Environment 6"
+            class="w-full h-full object-cover transition-transform duration-[700ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105"
+            onerror="
+              this.src =
+                'https://images.unsplash.com/photo-1507371341162-763b5e419408?auto=format&fit=crop&w=800&q=80'
+            "
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 sm:p-8 pointer-events-none"
+          >
+            <h3
+              class="text-xl sm:text-2xl font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+            >
+              WHERE LEAVES MEET LIGHT
+            </h3>
+          </div>
+        </div>
+
+        <!-- Card 13: Stylized 7 -->
+        <div
+          data-category="stylized"
+          class="portfolio-card relative rounded-2xl overflow-hidden cursor-pointer group animate-fadeIn"
+        >
+          <img
+            src="Assets/Stylized/stylized7.jpg"
+            alt="Stylized Environment 7"
+            class="w-full h-full object-cover transition-transform duration-[700ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105"
+            onerror="
+              this.src =
+                'https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?auto=format&fit=crop&w=800&q=80'
+            "
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 sm:p-8 pointer-events-none"
+          >
+            <h3
+              class="text-xl sm:text-2xl font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+            >
+              WILLOWSHADE VILLAGE
+            </h3>
+          </div>
+        </div>
+
+        <!-- Card 14: Nature 7 -->
+        <div
+          data-category="nature"
+          class="portfolio-card relative rounded-2xl overflow-hidden cursor-pointer group animate-fadeIn"
+        >
+          <img
+            src="Assets/Nature/nature7.jpg"
+            alt="Nature Environment 7"
+            class="w-full h-full object-cover transition-transform duration-[700ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105"
+            onerror="
+              this.src =
+                'https://images.unsplash.com/photo-1432405972618-c600f4871624?auto=format&fit=crop&w=800&q=80'
+            "
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 sm:p-8 pointer-events-none"
+          >
+            <h3
+              class="text-xl sm:text-2xl font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+            >
+              MIDWINTER AURORA CROSSING
+            </h3>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full text-center py-10 mt-8">
+      <p class="text-[11px] text-white/40 tracking-wider">
+        © 2024 Sklaxis Environment Artist. All Rights Reserved.
+      </p>
+    </footer>
+
+    <!-- Lightbox Overlay -->
+    <div
+      id="lightbox"
+      class="fixed inset-0 z-[100] bg-black/95 hidden flex-col items-center justify-center opacity-0 transition-opacity duration-300"
+    >
+      <!-- Controls -->
+      <div
+        class="absolute top-4 right-4 sm:top-6 sm:right-8 flex items-center gap-2 sm:gap-6 z-10"
+      >
+        <button
+          id="zoom-in"
+          class="text-white/70 hover:text-white transition-colors p-2"
+          title="Zoom In"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6 sm:h-8 sm:w-8"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"
+            />
+          </svg>
+        </button>
+        <button
+          id="zoom-out"
+          class="text-white/70 hover:text-white transition-colors p-2"
+          title="Zoom Out"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6 sm:h-8 sm:w-8"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM13 10H7"
+            />
+          </svg>
+        </button>
+        <button
+          id="lightbox-close"
+          class="text-white/70 hover:text-white transition-colors p-2 ml-2 sm:ml-4"
+          title="Close"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-8 w-8 sm:h-10 sm:w-10"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Image Container (supports panning) -->
+      <div
+        id="lightbox-img-container"
+        class="w-full h-full flex items-center justify-center overflow-hidden cursor-grab"
+      >
+        <!-- Used a 1x1 base64 transparent gif to bypass "empty src" linter rules -->
+        <img
+          id="lightbox-img"
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+          alt="Lightbox Preview"
+          class="max-w-full max-h-full object-contain pointer-events-none"
+        />
+      </div>
+    </div>
+
+    <!-- Scripting (Dynamic Grid, Filtering & Lightbox) -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const cards = document.querySelectorAll(".portfolio-card");
+
+        // --- Dynamic Grid Recalculation Logic ---
+        // This guarantees the masonry layout never has weird gaps when filtered
+        const allSpanClasses = Array.from(
+          { length: 12 },
+          (_, i) => `md:col-span-${i + 1}`,
+        );
+
+        // The exact sequence of grid column spans to mimic your requested aesthetic for 14 cards
+        const spanPattern = [7, 5, 4, 8, 5, 7, 8, 4, 7, 5, 4, 8, 5, 7];
+
+        function applyFilter(filterValue) {
+          // Determine which cards should currently be visible
+          let visibleCards = Array.from(cards).filter(
+            (card) =>
+              filterValue === "all" ||
+              card.getAttribute("data-category") === filterValue,
+          );
+
+          let currentRowSum = 0;
+
+          visibleCards.forEach((card, index) => {
+            // Reset all grid span classes & animations
+            card.classList.remove(
+              "hidden",
+              ...allSpanClasses,
+              "animate-fadeIn",
+            );
+            void card.offsetWidth; // Trigger reflow to restart CSS animation
+            card.classList.add("animate-fadeIn");
+
+            // Determine the target span based on our pattern sequence
+            let targetSpan = spanPattern[index % spanPattern.length];
+
+            // Critical Fix: Prevent gaps on the very last visible item
+            if (index === visibleCards.length - 1) {
+              let remainingInRow = 12 - currentRowSum;
+              // If it doesn't perfectly complete the row, stretch it to fill the gap
+              if (remainingInRow > 0) {
+                targetSpan = remainingInRow;
+              }
+            } else {
+              // Track our position in the 12-column grid to ensure perfect rows
+              if (currentRowSum + targetSpan > 12) {
+                targetSpan = 12 - currentRowSum; // Force fit if pattern misaligns
+                currentRowSum = 0; // Next card starts a new row
+              } else if (currentRowSum + targetSpan === 12) {
+                currentRowSum = 0; // Row is perfectly full
+              } else {
+                currentRowSum += targetSpan; // Add to current row
+              }
+            }
+
+            // Apply the perfectly calculated span
+            card.classList.add(`md:col-span-${targetSpan}`);
+          });
+
+          // Hide cards that don't match the filter
+          cards.forEach((card) => {
+            if (
+              filterValue !== "all" &&
+              card.getAttribute("data-category") !== filterValue
+            ) {
+              card.classList.add("hidden");
+            }
+          });
+        }
+
+        // Initialize the dynamic grid on load
+        applyFilter("all");
+
+        // --- Filter Button Listeners ---
+        filterBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            // Update active button styling
+            filterBtns.forEach((b) => {
+              b.classList.remove(
+                "bg-white/10",
+                "border-white/80",
+                "text-white/90",
+              );
+              b.classList.add("border-white/20", "text-white/60");
+            });
+
+            btn.classList.add(
+              "bg-white/10",
+              "border-white/80",
+              "text-white/90",
+            );
+            btn.classList.remove("border-white/20", "text-white/60");
+
+            // Run our dynamic grid recalculation
+            const filterValue = btn.getAttribute("data-filter");
+            applyFilter(filterValue);
+          });
+        });
+
+        // --- Lightbox & Zoom Logic ---
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+        const imgContainer = document.getElementById("lightbox-img-container");
+        const closeBtn = document.getElementById("lightbox-close");
+        const zoomInBtn = document.getElementById("zoom-in");
+        const zoomOutBtn = document.getElementById("zoom-out");
+
+        let scale = 1;
+        let isDragging = false;
+        let startX,
+          startY,
+          translateX = 0,
+          translateY = 0;
+
+        const updateTransform = () => {
+          lightboxImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+        };
+
+        const resetZoom = () => {
+          scale = 1;
+          translateX = 0;
+          translateY = 0;
+          lightboxImg.style.transition = "transform 0.2s ease-out";
+          updateTransform();
+        };
+
+        const openLightbox = (imgSrc) => {
+          // If it's the fallback base64 image (due to missing local file), don't show that in lightbox
+          lightboxImg.src = imgSrc;
+          lightbox.classList.remove("hidden");
+          document.body.classList.add("overflow-hidden"); // disable background scrolling
+
+          // Slight delay for animation
+          setTimeout(() => lightbox.classList.remove("opacity-0"), 10);
+          resetZoom();
+        };
+
+        const closeLightbox = () => {
+          lightbox.classList.add("opacity-0");
+          document.body.classList.remove("overflow-hidden");
+          setTimeout(() => lightbox.classList.add("hidden"), 300);
+        };
+
+        // Attach click listeners to all cards
+        cards.forEach((card) => {
+          card.addEventListener("click", () => {
+            const img = card.querySelector("img");
+            openLightbox(img.src);
+          });
+        });
+
+        // Close actions
+        closeBtn.addEventListener("click", closeLightbox);
+
+        // Close if user clicks outside the image (in the empty space)
+        imgContainer.addEventListener("click", (e) => {
+          if (e.target === imgContainer) {
+            closeLightbox();
+          }
+        });
+
+        // Button Zoom
+        zoomInBtn.addEventListener("click", () => {
+          scale = Math.min(scale + 0.5, 4); // Max zoom 4x
+          lightboxImg.style.transition = "transform 0.2s ease-out";
+          updateTransform();
+        });
+
+        zoomOutBtn.addEventListener("click", () => {
+          scale = Math.max(scale - 0.5, 0.5); // Min zoom 0.5x
+          lightboxImg.style.transition = "transform 0.2s ease-out";
+          updateTransform();
+        });
+
+        // Scroll Wheel Zoom
+        imgContainer.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          lightboxImg.style.transition = "transform 0.1s ease-out";
+          if (e.deltaY < 0) {
+            scale = Math.min(scale + 0.15, 4);
+          } else {
+            scale = Math.max(scale - 0.15, 0.5);
+          }
+          updateTransform();
+        });
+
+        // Panning (Drag) Logic
+        imgContainer.addEventListener("mousedown", (e) => {
+          if (e.target !== imgContainer) e.preventDefault(); // prevent default image drag
+          isDragging = true;
+          startX = e.clientX - translateX;
+          startY = e.clientY - translateY;
+          imgContainer.classList.remove("cursor-grab");
+          imgContainer.classList.add("cursor-grabbing");
+          lightboxImg.style.transition = "none"; // remove smooth transition during drag
+        });
+
+        window.addEventListener("mousemove", (e) => {
+          if (!isDragging) return;
+          translateX = e.clientX - startX;
+          translateY = e.clientY - startY;
+          updateTransform();
+        });
+
+        window.addEventListener("mouseup", () => {
+          if (isDragging) {
+            isDragging = false;
+            imgContainer.classList.add("cursor-grab");
+            imgContainer.classList.remove("cursor-grabbing");
+            lightboxImg.style.transition = "transform 0.2s ease-out"; // restore transition
+          }
+        });
+
+        // Touch panning support for mobile devices
+        imgContainer.addEventListener(
+          "touchstart",
+          (e) => {
+            if (e.touches.length === 1) {
+              isDragging = true;
+              startX = e.touches[0].clientX - translateX;
+              startY = e.touches[0].clientY - translateY;
+              lightboxImg.style.transition = "none";
+            }
+          },
+          { passive: false },
+        );
+
+        window.addEventListener(
+          "touchmove",
+          (e) => {
+            if (!isDragging || e.touches.length !== 1) return;
+            e.preventDefault(); // Prevent scrolling while panning image
+            translateX = e.touches[0].clientX - startX;
+            translateY = e.touches[0].clientY - startY;
+            updateTransform();
+          },
+          { passive: false },
+        );
+
+        window.addEventListener("touchend", () => {
+          if (isDragging) {
+            isDragging = false;
+            lightboxImg.style.transition = "transform 0.2s ease-out";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
